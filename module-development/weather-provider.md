@@ -42,10 +42,11 @@ git -C ~/MagicMirror update-index --assume-unchanged \
   defaultmodules/weather/providers/yourprovider.js
 ```
 
-In its most simple form, the weather provider must implement the following:
+In its most simple form, the weather provider must implement the following. The
+file is an ES module and must export the class as its default export:
 
 ```js
-const HTTPFetcher = require("#http_fetcher");
+import HTTPFetcher from "../../../js/http_fetcher.mjs";
 
 class YourProvider {
 	constructor(config) {
@@ -89,7 +90,7 @@ class YourProvider {
 	}
 }
 
-module.exports = YourProvider;
+export default YourProvider;
 ```
 
 ## Weather provider methods to implement
@@ -170,9 +171,9 @@ Wrap `response.json()` and your parsing logic in `try`/`catch` so invalid JSON
 or unexpected API response shapes can be reported through `onErrorCallback`
 instead of failing silently.
 
-`HTTPFetcher` (`require("#http_fetcher")`) handles periodic fetching with retry
-and backoff. Pass `url` for a static address or `urlFactory` for an address that
-changes between requests. See
+`HTTPFetcher` (imported from `js/http_fetcher.mjs`) handles periodic fetching
+with retry and backoff. Pass `url` for a static address or `urlFactory` for an
+address that changes between requests. See
 [`js/http_fetcher.mjs`](https://github.com/MagicMirrorOrg/MagicMirror/blob/master/js/http_fetcher.mjs)
 for all options. Common `translationKey` values: `MODULE_ERROR_UNAUTHORIZED`,
 `MODULE_ERROR_RATE_LIMITED`, `MODULE_ERROR_SERVER_ERROR`,
