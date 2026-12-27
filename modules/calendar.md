@@ -176,12 +176,14 @@ into Google Calendar.
 
 The calendar updates automatically in the interval set by `fetchInterval`. Other
 modules can also request an update by sending the `FETCH_CALENDAR` notification
-with the _url_ of the calendar as payload. The url must match the one in the
-calendar configuration.
+with an object containing the `url` of the calendar to update:
 
 ```js
 this.sendNotification("FETCH_CALENDAR", { url: "http://url.to.cal" });
 ```
 
-If you use more than one instance of the calendar module, the instances which
-don't have this url show an error.
+The URL must match the calendar URL in the browser's configuration. Only the
+calendar instances configured with this URL will update. If the configured URL
+contains a `SECRET_` environment-variable placeholder, send the URL with the
+browser's redacted placeholder (for example, `**SECRET_CALENDAR_URL**`) instead
+of the secret value.
