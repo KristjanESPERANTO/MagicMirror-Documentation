@@ -65,13 +65,19 @@ same time.
   by the node script. The node helper and module script can communicate with
   each other using an integrated socket system.
 - **modulename/public** - Any files in this folder can be accessed via the
-  browser on `/modulename/filename.ext`. **Note:** This requires the module to
-  have a `node_helper.js` file. If your module doesn't need a node helper for
-  anything else, an empty stub is enough:
+  browser on `/modulename/filename.ext`. MagicMirror only serves this folder if
+  the module has a `node_helper.js`. If the helper is only needed to serve these
+  files, an empty ES module helper is enough. Add a `package.json` to the module
+  folder with `"type": "module"`:
+
   ```js
-  const NodeHelper = require("node_helper");
-  module.exports = NodeHelper.create({});
+  import NodeHelper from "node_helper";
+
+  export default class extends NodeHelper {}
   ```
+
+  See [ES modules](node-helper.md#es-modules) for details.
+
 - **modulename/anyfileorfolder** Any other file or folder in the module folder
   can be used by the core module script. For example:
   _modulename/css/modulename.css_ would be a good path for your additional
