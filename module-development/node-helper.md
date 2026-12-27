@@ -40,6 +40,8 @@ export default class extends NodeHelper {
 }
 ```
 
+`export default NodeHelper.create({ ... })` works as well.
+
 ## CommonJS (legacy)
 
 Before version 2.39.0, node helpers had to be CommonJS. This still works and
@@ -49,6 +51,10 @@ there is no need to change existing modules:
 const NodeHelper = require("node_helper");
 module.exports = NodeHelper.create({});
 ```
+
+The examples on this page use the class syntax. With `NodeHelper.create()`, the
+same methods are defined as object properties, for example
+`start: function () { ... }`.
 
 ## Available module instance properties
 
@@ -74,10 +80,12 @@ routes.
 **Example:**
 
 ```js
-start: function() {
-	this.expressApp.get("/foobar", function (req, res) {
-		res.send("GET request to /foobar");
-	});
+export default class extends NodeHelper {
+	start() {
+		this.expressApp.get("/foobar", (req, res) => {
+			res.send("GET request to /foobar");
+		});
+	}
 }
 ```
 
@@ -115,8 +123,13 @@ module.
 Example:
 
 ```js
-requiresVersion: "2.1.0",
+export default class extends NodeHelper {
+	requiresVersion = "2.1.0";
+}
 ```
+
+With `NodeHelper.create()`, set `requiresVersion: "2.1.0"` in the object
+instead.
 
 ## Subclassable module methods
 
@@ -143,9 +156,11 @@ properties:
 **Example:**
 
 ```js
-start: function() {
-	this.mySpecialProperty = "So much wow!";
-	Log.log(this.name + " is started!");
+export default class extends NodeHelper {
+	start() {
+		this.mySpecialProperty = "So much wow!";
+		Log.log(`${this.name} is started!`);
+	}
 }
 ```
 
@@ -158,13 +173,15 @@ any open connections, stop any sub-processes and gracefully exit the module.
 **Example:**
 
 ```js
-stop: function() {
-	Log.log("Shutting down MyModule");
-	this.connection.close();
+export default class extends NodeHelper {
+	stop() {
+		Log.log("Shutting down MyModule");
+		this.connection.close();
+	}
 }
 ```
 
-### `socketNotificationReceived: function(notification, payload)`
+### `socketNotificationReceived(notification, payload)`
 
 With this method, your node helper can receive notifications from your modules.
 When this method is called, it has 2 arguments:
@@ -179,9 +196,13 @@ first message using
 **Example:**
 
 ```js
-socketNotificationReceived: function(notification, payload) {
-	Log.log(this.name + " received a socket notification: " + notification + " - Payload: " + payload);
-},
+export default class extends NodeHelper {
+	socketNotificationReceived(notification, payload) {
+		Log.log(
+			`${this.name} received a socket notification: ${notification} - Payload: ${payload}`,
+		);
+	}
+}
 ```
 
 ## Module instance methods
